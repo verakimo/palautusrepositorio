@@ -40,7 +40,15 @@ class UserService:
         if not username or not password:
             raise UserInputError("Username and password are required")
 
-        # toteuta loput tarkastukset tänne ja nosta virhe virhetilanteissa
+        if not any(not character.isalpha() for character in password):
+            raise UserInputError(
+                "Password must contain a number or special character"
+            )
+
+        if password != password_confirmation:
+            raise UserInputError(
+                "Password and password confirmation do not match"
+            )
 
 
 user_service = UserService()
