@@ -1,0 +1,5 @@
+- Agentti loi tiiviin copilot-instructions.md-ohjetiedoston, jossa kuvataan uv-projektin komennot, sovelluksen käynnistys portissa 5001, Robot Framework -testien suoritus sekä validoinnin sijainti. Tarkistin tiedoston itse, ja se vastasi tehtävän vaatimuksia, joten en tehnyt siihen muutoksia.
+- Agentti noudatti pyyntöä kirjoittaa testit ennen toteutusta. Ensin lisättiin molempien user storyjen hyväksymiskriteereihin perustuvat Robot Framework -testit, minkä jälkeen toiminnallisuus toteutettiin vaiheittain.
+- Jouduin ohjaamaan agenttia vain vähän. Ainoa varsinainen tarkennus oli yhden testin nimen muuttaminen, koska alkuperäinen nimi ei kuvannut oikein sitä, että salasana sisälsi sekä isoja että pieniä kirjaimia mutta ei numeroa tai erikoismerkkiä.
+- Testit hajosivat tarkoituksella rikotun toteutuksen jälkeen, joten testit todensivat toimivansa oikein.
+- Opin lähinnä, millä komennolla projektille luodaan copilot-instructions.md-ohjetiedosto. Muuten työskentelytapa oli minulle jo ennestään tuttu.

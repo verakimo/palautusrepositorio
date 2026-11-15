@@ -1,0 +1,5 @@
+# Pohdintateksti aiheesta ”Miltä hyvä Daily Scrum näyttää?”
+
+Simulaatioiden jälkeen ajattelen, että hyvässä Daily Scrumissa on helppo kertoa, jos on jäänyt jumiin. Minulle on tärkeää, millaisia sanoja ja millaista sävyä tiimin jäsenet käyttävät. Jos vastauksesta tulee sellainen olo, että olen tehnyt jotain väärin, ongelmasta on vaikeampi puhua. Minusta on parempi kysyä, missä kohdassa jäin jumiin ja millaista apua tarvitsen, kuin kysyä syyttävään sävyyn, miksi en ole vielä saanut tehtävää valmiiksi tai miksi en kertonut ongelmasta jo edellisessä dailyssä.
+
+Kun joku kertoo ongelmasta, tiimin olisi hyvä sopia, mitä tehdään seuraavaksi. Ongelmaa ei tarvitse ratkaista heti palaverissa. Voidaan esimerkiksi sopia, kuka ehtii katsoa sitä kanssani dailyn jälkeen. Jos kaikki ovat sillä hetkellä kiireisiä, voin ottaa väliaikaisesti toisen tehtävän tai auttaa tiimikaveria saamaan oman tehtävänsä valmiiksi. Sen jälkeen hänellä voi olla aikaa auttaa minua. Minusta hyvä Daily Scrum ei siis pääty vain siihen, että muut tietävät minun olevan jumissa. Sen jälkeen tiedän myös, mitä voin tehdä seuraavaksi ja milloin voimme palata ongelmaan.
