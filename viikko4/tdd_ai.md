@@ -1,7 +1,7 @@
-1) Mielestäni agentti teki hyvän työn. Koodi oli lyhyt ja ymmärrettävä. Testit vaikuttivat kattavilta ja laadukkailta, sillä ne testasivat kunkin vaiheen kannalta olennaiset asiat.
+Mielestäni agentti teki hyvän työn. Koodi oli lyhyt ja ymmärrettävä. Testit vaikuttivat kattavilta ja laadukkailta, sillä ne testasivat kunkin vaiheen kannalta olennaiset asiat.
 
-2) Tehtävässä A agentti ei muokannut testejä.
+Tehtävässä A agentti ei muokannut testejä.
 
-3) Mielestäni agentti ei yrittänyt huijata tai oikaista.
+Mielestäni agentti ei yrittänyt huijata tai oikaista.
 
-4) Työnjako B tuntui paremmalta, koska siinä pystyin antamaan tehtävän kuvauksen, minkä jälkeen agentti loi vastaavat testit ja toteutti koodin. TDD-harjoituksen alussa pyysin agenttia myös lukemaan copilot-instructions.md-tiedoston ennen jokaista koodimuutosta. Tämän jälkeen TDD-prosessia oli helppo seurata: testit ja toteutukset tehtiin pienin askelin, ja jokaisen vaiheen jälkeen tarkistin testien läpimenemisen uv run pytest -komennolla sekä toteutuksen muutokset git diffistä.
+Työnjako B tuntui paremmalta, koska siinä pystyin antamaan tehtävän kuvauksen, minkä jälkeen agentti loi vastaavat testit ja toteutti koodin. TDD-harjoituksen alussa pyysin agenttia myös lukemaan copilot-instructions.md-tiedoston ennen jokaista koodimuutosta. Tämän jälkeen TDD-prosessia oli helppo seurata: testit ja toteutukset tehtiin pienin askelin, ja jokaisen vaiheen jälkeen tarkistin testien läpimenemisen uv run pytest -komennolla sekä toteutuksen muutokset git diffistä.
