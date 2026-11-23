@@ -1,0 +1,1 @@
+Agentti poisti testien toisteisuutta siirtämällä yhteiset alustukset setUp-metodiin. Testien toiminnallisuus ei muuttunut, ja koodi on nyt selkeämpää ja helpommin luettavaa. Muutoksia ei tarvinnut korjata itse.
