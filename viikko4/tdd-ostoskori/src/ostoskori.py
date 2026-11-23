@@ -1,4 +1,5 @@
 from tuote import Tuote
+from ostos import Ostos
 
 class Ostoskori:
     def __init__(self):
@@ -8,10 +9,10 @@ class Ostoskori:
         return len(self._ostokset)
 
     def hinta(self):
-        return sum(tuote.hinta() for tuote in self._ostokset)
+        return sum(ostos.hinta() for ostos in self._ostokset)
 
     def lisaa_tuote(self, lisattava: Tuote):
-        self._ostokset.append(lisattava)
+        self._ostokset.append(Ostos(lisattava))
 
     def poista_tuote(self, poistettava: Tuote):
         pass
@@ -20,4 +21,4 @@ class Ostoskori:
         pass
 
     def ostokset(self):
-        pass
+        return self._ostokset
