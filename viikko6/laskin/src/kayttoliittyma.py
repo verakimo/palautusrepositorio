@@ -13,11 +13,18 @@ class Kayttoliittyma:
     def __init__(self, sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
         self._root = root
+        self._edellinen_komento = None
+
         self._komennot = {
-            Komento.SUMMA: Summa(self._sovelluslogiikka, self._lue_syote),
-            Komento.EROTUS: Erotus(self._sovelluslogiikka, self._lue_syote),
-            Komento.NOLLAUS: Nollaus(self._sovelluslogiikka),
-            Komento.KUMOA: Kumoa(self._sovelluslogiikka, self._lue_syote)
+            Komento.SUMMA: Summa(
+                self._sovelluslogiikka, self._lue_syote
+            ),
+            Komento.EROTUS: Erotus(
+                self._sovelluslogiikka, self._lue_syote
+            ),
+            Komento.NOLLAUS: Nollaus(
+                self._sovelluslogiikka
+            )
         }
 
     def kaynnista(self):
@@ -64,10 +71,19 @@ class Kayttoliittyma:
         return self._syote_kentta.get()
 
     def _suorita_komento(self, komento):
-        # haetaan dict:istä oikea komento
-        komento_olio = self._komennot[komento]
-        komento_olio.suorita()
-        self._kumoa_painike["state"] = constants.NORMAL
+        if komento == Komento.KUMOA:
+            if self._edellinen_komento is not None:
+                self._edellinen_komento.kumoa()
+                self._edellinen_komento = None
+
+            self._kumoa_painike["state"] = constants.DISABLED
+
+        else:
+            komento_olio = self._komennot[komento]
+            komento_olio.suorita()
+            self._edellinen_komento = komento_olio
+
+            self._kumoa_painike["state"] = constants.NORMAL
 
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED
@@ -82,8 +98,11 @@ class Summa:
     def __init__(self, sovelluslogiikka, lue_syote):
         self._sovelluslogiikka = sovelluslogiikka
         self._lue_syote = lue_syote
+        self._edellinen_arvo = 0
 
     def suorita(self):
+        self._edellinen_arvo = self._sovelluslogiikka.arvo()
+
         try:
             arvo = int(self._lue_syote())
         except ValueError:
@@ -91,13 +110,20 @@ class Summa:
 
         self._sovelluslogiikka.plus(arvo)
 
+    def kumoa(self):
+        self._sovelluslogiikka.nollaa()
+        self._sovelluslogiikka.plus(self._edellinen_arvo)
+
 
 class Erotus:
     def __init__(self, sovelluslogiikka, lue_syote):
         self._sovelluslogiikka = sovelluslogiikka
         self._lue_syote = lue_syote
+        self._edellinen_arvo = 0
 
     def suorita(self):
+        self._edellinen_arvo = self._sovelluslogiikka.arvo()
+
         try:
             arvo = int(self._lue_syote())
         except ValueError:
@@ -105,19 +131,29 @@ class Erotus:
 
         self._sovelluslogiikka.miinus(arvo)
 
+    def kumoa(self):
+        self._sovelluslogiikka.nollaa()
+        self._sovelluslogiikka.plus(self._edellinen_arvo)
+
 
 class Nollaus:
     def __init__(self, sovelluslogiikka):
         self._sovelluslogiikka = sovelluslogiikka
+        self._edellinen_arvo = 0
 
     def suorita(self):
+        self._edellinen_arvo = self._sovelluslogiikka.arvo()
         self._sovelluslogiikka.nollaa()
+
+    def kumoa(self):
+        self._sovelluslogiikka.nollaa()
+        self._sovelluslogiikka.plus(self._edellinen_arvo)
 
 
 class Kumoa:
-    def __init__(self, sovelluslogiikka, lue_syote):
+    def __init__(self, sovelluslogiikka):
         self._sovelluslogiikka = sovelluslogiikka
-        self._lue_syote = lue_syote
 
     def suorita(self):
-        pass
+        self._sovelluslogiikka.aseta_arvo(self._sovelluslogiikka.arvo())
+
