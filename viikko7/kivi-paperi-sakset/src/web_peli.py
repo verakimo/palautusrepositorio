@@ -38,9 +38,12 @@ class WebPeli:
 
     @property
     def ottelun_voittaja(self):
-        if self.tuomari.ekan_pisteet >= 5:
+        ekan_pisteet = self.tuomari.ekan_pisteet
+        tokan_pisteet = self.tuomari.tokan_pisteet
+
+        if ekan_pisteet >= 3 and ekan_pisteet - tokan_pisteet >= 2:
             return "Sinä"
-        if self.tuomari.tokan_pisteet >= 5:
+        if tokan_pisteet >= 3 and tokan_pisteet - ekan_pisteet >= 2:
             return self.pelaaja_kaksi
         return None
 
@@ -111,10 +114,12 @@ class WebPeli:
         else:
             tulos = f"{self.pelaaja_kaksi} voittaa kierroksen"
 
-        self.ottelu_loppunut = max(
-            self.tuomari.ekan_pisteet,
-            self.tuomari.tokan_pisteet,
-        ) >= 5
+        self.ottelu_loppunut = (
+            max(
+                self.tuomari.ekan_pisteet,
+                self.tuomari.tokan_pisteet,
+            ) >= 3 and
+            abs(self.tuomari.ekan_pisteet - self.tuomari.tokan_pisteet) >= 2)
         self.viimeisin_kierros = {
             "ekan_siirto": ekan_siirto,
             "tokan_siirto": tokan_siirto,

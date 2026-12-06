@@ -34,9 +34,9 @@ Hot Seat Piilottaa Ensimmäisen Siirron Vuoronvaihdossa
     ${tulosnakyma}=    GET On Session    kps    /
     Should Contain    ${tulosnakyma.text}    Sinä voitat kierroksen
 
-Ottelu Paattyy Viiteen Voittoon
+Ottelu Paattyy Kolmeen Voittoon Ja Kahden Johdolla
     Aloita Pelimuoto    b
-    @{voittavat_siirrot}=    Create List    s    k    p    s    k
+    @{voittavat_siirrot}=    Create List    s    k    s    s
     FOR    ${siirto}    IN    @{voittavat_siirrot}
         Tee Siirto    ${siirto}
     END
@@ -45,9 +45,24 @@ Ottelu Paattyy Viiteen Voittoon
     Should Contain        ${vastaus.text}    Sinä voitit
     Should Not Contain    ${vastaus.text}    move-grid
 
+Ottelu Jatkuu Kun Johto On Vain Yksi
+    Aloita Pelimuoto    b
+    @{siirrot}=    Create List    s    k    s    k    k
+    FOR    ${siirto}    IN    @{siirrot}
+        Tee Siirto    ${siirto}
+    END
+    ${tasainen}=    GET On Session    kps    /
+    Should Not Contain    ${tasainen.text}    OTTELU PÄÄTTYI
+    Should Contain        ${tasainen.text}    move-grid
+    Tee Siirto    p
+    ${paattynyt}=    GET On Session    kps    /
+    Should Contain    ${paattynyt.text}    OTTELU PÄÄTTYI
+
 Saksien Mestari Ilmoitetaan Ottelun Paattaytyessa
     Aloita Pelimuoto    a
-    FOR    ${kierros}    IN RANGE    5
+    Tee Siirto    k
+    Tee Siirto    p
+    FOR    ${kierros}    IN RANGE    3
         Tee Siirto    s
         Tee Siirto    p
     END

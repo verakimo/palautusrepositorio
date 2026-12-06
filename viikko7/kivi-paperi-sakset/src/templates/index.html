@@ -109,7 +109,7 @@
         </section>
 
         <footer class="game-footer">
-          <span>ENSIMMÄINEN VIITEEN VOITTOON</span>
+          <span>VÄHINTÄÄN 3 VOITTOA, 2 VOITON JOHTO</span>
           <form action="{{ url_for('lopeta') }}" method="post">
             <button type="submit" class="text-button">Lopeta peli <span aria-hidden="true">↗</span></button>
           </form>
@@ -129,7 +129,7 @@
               </button>
             {% endfor %}
           </form>
-          <p class="start-note">OTTELU PÄÄTTYY VIITEEN VOITTOON</p>
+          <p class="start-note">OTTELU PÄÄTTYY KOLMEN VOITON JA KAHDEN JOHDON JÄLKEEN</p>
         </section>
       {% endif %}
     </main>
