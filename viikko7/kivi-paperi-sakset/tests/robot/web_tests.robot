@@ -45,6 +45,15 @@ Ottelu Paattyy Viiteen Voittoon
     Should Contain        ${vastaus.text}    Sinä voitit
     Should Not Contain    ${vastaus.text}    move-grid
 
+Saksien Mestari Ilmoitetaan Ottelun Paattaytyessa
+    Aloita Pelimuoto    a
+    FOR    ${kierros}    IN RANGE    5
+        Tee Siirto    s
+        Tee Siirto    p
+    END
+    ${vastaus}=    GET On Session    kps    /
+    Should Contain    ${vastaus.text}    Saksien Mestari!
+
 Virheellinen Siirto Hylataan
     Aloita Pelimuoto    a
     Tee Siirto          x

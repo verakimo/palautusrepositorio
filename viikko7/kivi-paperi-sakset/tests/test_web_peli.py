@@ -58,6 +58,59 @@ class WebPeliTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             peli.aloita_kierros("k")
 
+    def test_mestarititteli_annetaan_yhdenmukaisista_voittosiirroista(self):
+        siirrot = {
+            "k": ("s", "Kiven Mestari!"),
+            "p": ("k", "Paperin Mestari!"),
+            "s": ("p", "Saksien Mestari!"),
+        }
+
+        for siirto, (vastustajan_siirto, titteli) in siirrot.items():
+            with self.subTest(siirto=siirto):
+                peli = WebPeli("a")
+
+                for _ in range(5):
+                    peli.aloita_kierros(siirto)
+                    if not peli.ottelu_loppunut:
+                        self.assertIsNone(peli.mestarititteli)
+                        peli.viimeistele_kierros(vastustajan_siirto)
+
+                self.assertEqual(peli.mestarititteli, titteli)
+
+    def test_sekavat_voittosiirrot_eivat_anna_mestaritittelia(self):
+        peli = WebPeli("a")
+        kierrokset = (("k", "s"), ("p", "k"), ("s", "p"), ("k", "s"), ("p", "k"))
+
+        for ekan_siirto, tokan_siirto in kierrokset:
+            peli.aloita_kierros(ekan_siirto)
+            peli.viimeistele_kierros(tokan_siirto)
+
+        self.assertTrue(peli.ottelu_loppunut)
+        self.assertIsNone(peli.mestarititteli)
+
+    def test_tappiot_ja_tasapelit_eivat_vaikuta_mestarititteliin(self):
+        peli = WebPeli("a")
+        kierrokset = [("p", "s"), ("s", "s")] + [("k", "s")] * 5
+
+        for ekan_siirto, tokan_siirto in kierrokset:
+            peli.aloita_kierros(ekan_siirto)
+            if not peli.ottelu_loppunut:
+                peli.viimeistele_kierros(tokan_siirto)
+
+        self.assertEqual(peli.tuomari.tokan_pisteet, 1)
+        self.assertEqual(peli.tuomari.tasapelit, 1)
+        self.assertEqual(peli.mestarititteli, "Kiven Mestari!")
+
+    def test_mestarititteli_perustuu_toisen_pelaajan_voittosiirtoihin(self):
+        peli = WebPeli("a")
+
+        for _ in range(5):
+            peli.aloita_kierros("k")
+            peli.viimeistele_kierros("p")
+
+        self.assertEqual(peli.ottelun_voittaja, "Toinen pelaaja")
+        self.assertEqual(peli.mestarititteli, "Paperin Mestari!")
+
     def test_virheelliset_pelimuodot_ja_siirrot_hylataan(self):
         with self.assertRaises(ValueError):
             WebPeli("x")

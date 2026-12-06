@@ -23,6 +23,8 @@ class WebPeli:
         self.pelimuoto = pelimuoto
         self.peli = luo_peli(pelimuoto)
         self.tuomari = Tuomari()
+        self.ekan_voittosiirrot = []
+        self.tokan_voittosiirrot = []
         self.siirto_odottaa = None
         self.viimeisin_kierros = None
         self.kierroksia = 0
@@ -41,6 +43,26 @@ class WebPeli:
         if self.tuomari.tokan_pisteet >= 5:
             return self.pelaaja_kaksi
         return None
+
+    @property
+    def mestarititteli(self):
+        voittaja = self.ottelun_voittaja
+        if not self.ottelu_loppunut or voittaja is None:
+            return None
+
+        if voittaja == "Sinä":
+            voittosiirrot = self.ekan_voittosiirrot
+        else:
+            voittosiirrot = self.tokan_voittosiirrot
+
+        if not voittosiirrot or len(set(voittosiirrot)) != 1:
+            return None
+
+        return {
+            "k": "Kiven Mestari!",
+            "p": "Paperin Mestari!",
+            "s": "Saksien Mestari!",
+        }[voittosiirrot[0]]
 
     def aloita_kierros(self, ekan_siirto):
         self._varmista_kierros_kaynnissa()
@@ -76,6 +98,11 @@ class WebPeli:
         tokan_pisteet = self.tuomari.tokan_pisteet
         self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
         self.kierroksia += 1
+
+        if self.tuomari.ekan_pisteet > ekan_pisteet:
+            self.ekan_voittosiirrot.append(ekan_siirto)
+        elif self.tuomari.tokan_pisteet > tokan_pisteet:
+            self.tokan_voittosiirrot.append(tokan_siirto)
 
         if self.tuomari.tasapelit > 0 and ekan_siirto == tokan_siirto:
             tulos = "Tasapeli"

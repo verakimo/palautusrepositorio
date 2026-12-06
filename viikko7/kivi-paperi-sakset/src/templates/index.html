@@ -61,6 +61,9 @@
             <div class="match-over">
               <span class="round-label">OTTELU PÄÄTTYI</span>
               <h2>{% if peli.ottelun_voittaja == 'Sinä' %}Sinä voitit{% else %}{{ peli.ottelun_voittaja }} voitti{% endif %}<span class="title-period">.</span></h2>
+              {% if peli.mestarititteli %}
+                <p><strong>{{ peli.mestarititteli }}</strong></p>
+              {% endif %}
               <p>{{ peli.tuomari.ekan_pisteet }} <span>—</span> {{ peli.tuomari.tokan_pisteet }} <span class="match-draws">· {{ peli.tuomari.tasapelit }} tasapeliä</span></p>
               <form action="{{ url_for('uusi_ottelu') }}" method="post">
                 <button class="restart-button" type="submit" name="pelimuoto" value="{{ peli.pelimuoto }}"><span aria-hidden="true">↻</span> Uusi ottelu</button>
