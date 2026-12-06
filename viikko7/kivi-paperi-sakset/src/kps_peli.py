@@ -33,5 +33,8 @@ class KiviPaperiSakset:
             print(f"Tietokone valitsi: {siirto}")
         return siirto
 
+    def onko_ok_siirto(self, siirto):
+        return siirto in ("k", "p", "s")
+
     def _onko_ok_siirto(self, siirto):
-        return siirto == "k" or siirto == "p" or siirto == "s"
+        return self.onko_ok_siirto(siirto)

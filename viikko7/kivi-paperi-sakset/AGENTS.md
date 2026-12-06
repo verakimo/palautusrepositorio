@@ -2,20 +2,30 @@
 
 ## Projektin rakenne
 
-- Projekti on Python 3.14 -projekti, jonka riippuvuuksia hallitaan `uv`:lla. Katso riippuvuudet ja Python-vaatimus tiedostosta [pyproject.toml](pyproject.toml).
-- Sovelluksen nykyiset moduulit ovat `src/`-hakemistossa. Pääohjelma on `src/index.py`; pelin yhteinen kulku on `src/kps_peli.py`; pelimuodot ja tehdas ovat omissa `kps_*.py`-moduuleissaan.
-- Pelisäännöt ja pisteytys kuuluvat `src/tuomari.py`-moduulille. Tekoälyn toiminta kuuluu moduuleille `src/tekoaly.py` ja `src/tekoaly_parannettu.py`.
+- Projekti käyttää Python 3.14:ää ja `uv`:ta. Riippuvuudet ja testityökalut määritellään tiedostossa [pyproject.toml](pyproject.toml).
+- Komentorivikäynnistys on `src/index.py`; yhteinen terminaalipelisilmukka on `src/kps_peli.py`, pelimuodot ovat `src/kps_*.py`-tiedostoissa ja pelin säännöt sekä pisteytys kuuluvat `src/tuomari.py`-moduulille.
+- Web-käyttöliittymä on Flask-sovelluksessa `src/web_app.py`; ottelutilan sovitus on `src/web_peli.py`; näkymä ja tyylit ovat hakemistoissa `src/templates/` ja `src/static/`.
+- Testit sijaitsevat `tests/`-hakemistossa: Python-yksikkötestit sekä Robot Framework -HTTP-testit.
 
 ## Muutosten periaatteet
 
-- Hyödynnä nykyisiä peli-, tuomari- ja tekoälyluokkia mahdollisimman paljon. Älä toteuta pelisääntöjä, pisteytystä tai tekoälyn toimintaa uudelleen käyttöliittymässä tai uudessa sovelluskerroksessa.
-- Pidä käyttöliittymä ja pelin logiikka erillään. Nykyinen `KiviPaperiSakset.pelaa()` käyttää suoraan terminaalin `input()`- ja `print()`-funktioita; älä kutsu sitä verkkopyynnön käsittelijässä. Lisää tarvittaessa ohut sovituskerros, joka käyttää olemassa olevaa logiikkaa eikä kopioi sitä.
-- Säilytä projektin suomenkieliset nimet ja viestit sekä nykyinen kevyt moduulirakenne. Tee vain pyydetyt muutokset äläkä lisää abstraktioita ilman selvää tarvetta.
-- Jos työ vaatii uusia Python-riippuvuuksia, lisää ne `uv add` -komennolla, älä hallitse niitä suoraan `pip`:llä. Pidä `uv.lock` ajan tasalla.
-- macOS-ympäristössä älä sido sovellusta porttiin `5000`. Valitse toinen vapaa portti ja tee siitä tarvittaessa helposti konfiguroitava.
+- Hyödynnä nykyistä peli-, tuomari- ja tekoälylogiikkaa. Älä toteuta sääntöjä, pisteytystä tai tekoälyä uudelleen käyttöliittymässä.
+- Pidä käyttöliittymä ja pelilogiikka erillään. Älä kutsu terminaalin `input()`/`print()`-pohjaista `KiviPaperiSakset.pelaa()`-metodia verkkopyynnöstä.
+- Säilytä suomenkieliset nimet ja viestit, kevyt moduulirakenne sekä komentorivikäyttö. Tee vain pyydetyt muutokset.
+- Hallitse Python-riippuvuudet `uv add`- ja `uv add --dev` -komennoilla ja pidä `uv.lock` ajan tasalla.
+- Älä käytä macOS:ssa porttia `5000`. Web-sovelluksen oletusportti on `8000`; Robot-suiten oletusportti on `8001`. Molemmat voi vaihtaa `PORT`-ympäristömuuttujalla.
+
+## Katselmointi
+
+- Kun käyttäjä pyytää koko projektin koodikatselmointia tai käyttää katselmointipromptia, lue ja noudata tiedoston [.github/prompts/katselmointi.prompt.md](.github/prompts/katselmointi.prompt.md) ohjeita.
+- Katselmoinnissa inventoi ja käy läpi kaikki lähde- ja testitiedostot, älä delegoi äläkä muuta projektitiedostoja. Perusta löydökset tarkastettuun koodiin, käytä promptin raporttiosioita ja löydösten rakennetta sekä kerro selvästi, suoritettiinko testit.
 
 ## Komennot
 
-- Käynnistä nykyinen komentorivipeli projektin juuresta: `uv run python src/index.py`.
-- Tarkista Python-tiedostojen syntaksi: `uv run python -m compileall src`.
-- `pyproject.toml` ei määritä testaus- tai linttauskomentoja eikä projektissa ole testihakemistoa. Tarkista käytettävissä olevat komennot ja riippuvuudet ennen uusien työkalujen olettamista.
+- Asenna projektin riippuvuudet: `uv sync`.
+- Käynnistä komentorivipeli: `uv run python src/index.py`.
+- Käynnistä paikallinen web-sovellus: `uv run python src/web_app.py`.
+- Tarkista Python-syntaksi: `uv run python -m compileall src`.
+- Aja yksikkötestit: `uv run python -m unittest discover -s tests`.
+- Aja Robot Framework -testit: `uv run robot tests/robot`.
+- Robot-suiten oletusportti on `8001`; vaihda se tarvittaessa esimerkiksi komennolla `uv run robot --variable PORT:8002 tests/robot`.

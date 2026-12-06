@@ -5,6 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from kps_peli_tehdas import luo_peli
+from tekoaly_parannettu import TekoalyParannettu
 from web_peli import WebPeli
 
 
@@ -45,6 +47,17 @@ class WebPeliTest(unittest.TestCase):
         peli.aloita_kierros("s")
 
         self.assertEqual(peli.peli._tekoaly._muisti[:2], ["p", "s"])
+
+    def test_parannettu_tekoaly_valitsee_suurimman_siirtomaaran(self):
+        tekoaly = TekoalyParannettu(10)
+        for siirto in ("k", "s", "k", "s", "k", "k"):
+            tekoaly.aseta_siirto(siirto)
+
+        self.assertEqual(tekoaly.anna_siirto(), "k")
+
+    def test_tehdas_hylkaa_muut_kuin_tasmalliset_valinnat(self):
+        self.assertIsNone(luo_peli("lopeta"))
+        self.assertIsNotNone(luo_peli("a"))
 
     def test_ottelu_paattyy_kolmen_voiton_ja_kahden_johdon_jalkeen(self):
         peli = WebPeli("a")
@@ -112,7 +125,7 @@ class WebPeliTest(unittest.TestCase):
 
     def test_sekavat_voittosiirrot_eivat_anna_mestaritittelia(self):
         peli = WebPeli("a")
-        kierrokset = (("p", "s"), ("k", "s"), ("p", "k"), ("s", "p"))
+        kierrokset = (("k", "s"), ("p", "k"), ("s", "p"))
 
         for ekan_siirto, tokan_siirto in kierrokset:
             peli.aloita_kierros(ekan_siirto)

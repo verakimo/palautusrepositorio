@@ -28,7 +28,6 @@ class WebPeli:
         self.siirto_odottaa = None
         self.viimeisin_kierros = None
         self.kierroksia = 0
-        self.ottelu_loppunut = False
 
     @property
     def pelaaja_kaksi(self):
@@ -46,6 +45,10 @@ class WebPeli:
         if tokan_pisteet >= 3 and tokan_pisteet - ekan_pisteet >= 2:
             return self.pelaaja_kaksi
         return None
+
+    @property
+    def ottelu_loppunut(self):
+        return self.ottelun_voittaja is not None
 
     @property
     def mestarititteli(self):
@@ -93,7 +96,7 @@ class WebPeli:
             raise ValueError("Ottelu on päättynyt")
 
     def _validoi_siirto(self, siirto):
-        if not self.peli._onko_ok_siirto(siirto):
+        if not self.peli.onko_ok_siirto(siirto):
             raise ValueError("Valitse kivi, paperi tai sakset")
 
     def _kirjaa_kierros(self, ekan_siirto, tokan_siirto):
@@ -114,12 +117,6 @@ class WebPeli:
         else:
             tulos = f"{self.pelaaja_kaksi} voittaa kierroksen"
 
-        self.ottelu_loppunut = (
-            max(
-                self.tuomari.ekan_pisteet,
-                self.tuomari.tokan_pisteet,
-            ) >= 3 and
-            abs(self.tuomari.ekan_pisteet - self.tuomari.tokan_pisteet) >= 2)
         self.viimeisin_kierros = {
             "ekan_siirto": ekan_siirto,
             "tokan_siirto": tokan_siirto,
