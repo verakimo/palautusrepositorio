@@ -8,3 +8,6 @@ class KPSTekoaly(KiviPaperiSakset):
 
     def _toisen_siirto(self, ensimmaisen_siirto):
         return self._tietokoneen_siirto(self._tekoaly)
+
+    def anna_tietokoneen_siirto(self, ensimmaisen_siirto):
+        return self._tietokoneen_siirto(self._tekoaly, tulosta=False)

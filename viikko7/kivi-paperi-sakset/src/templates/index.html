@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f6f1">
+  <title>Kivi, paperi, sakset</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Kivi, paperi, sakset, alkuun">
+        <span class="brand-mark" aria-hidden="true"><i>K</i><i>P</i><i>S</i></span>
+        <span class="brand-name">KIVI / PAPERI / SAKSET</span>
+      </a>
+      <span class="edition">PIENI PELI <span>·</span> 01</span>
+    </header>
+
+    <main class="game-wrap">
+      {% with viestit = get_flashed_messages(with_categories=true) %}
+        {% if viestit %}
+          <div class="messages" role="status" aria-live="polite">
+            {% for luokka, viesti in viestit %}
+              <p class="message message-{{ luokka }}">{{ viesti }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% if peli %}
+        <section class="game-heading">
+          <div>
+            <p class="eyebrow"><span class="live-dot"></span> {{ pelimuodot[peli.pelimuoto] }} <span class="eyebrow-divider">/</span> KIERROS {{ peli.kierroksia + 1 if not peli.ottelu_loppunut else peli.kierroksia }}</p>
+            <h1>Kivi, paperi, sakset<span class="title-period">.</span></h1>
+          </div>
+          <form action="{{ url_for('uusi_ottelu') }}" method="post" class="mode-switch" aria-label="Pelimuoto">
+            {% for tunniste, nimi in pelimuodot.items() %}
+              <button type="submit" name="pelimuoto" value="{{ tunniste }}" class="mode-option{% if peli.pelimuoto == tunniste %} is-selected{% endif %}" aria-pressed="{{ 'true' if peli.pelimuoto == tunniste else 'false' }}">{{ nimi }}</button>
+            {% endfor %}
+          </form>
+        </section>
+
+        <section class="scoreboard" aria-label="Pelitilanne">
+          <div class="score-player score-player-first">
+            <span class="player-number">01 <span>PELAAJA</span></span>
+            <h2>Sinä</h2>
+            <p class="score-value">{{ peli.tuomari.ekan_pisteet }}</p>
+          </div>
+          <div class="score-divider" aria-hidden="true"><span>VS</span></div>
+          <div class="score-player score-player-second">
+            <span class="player-number">02 <span>{{ 'PELAAJA' if peli.pelimuoto == 'a' else 'AI' }}</span></span>
+            <h2>{{ peli.pelaaja_kaksi }}</h2>
+            <p class="score-value">{{ peli.tuomari.tokan_pisteet }}</p>
+          </div>
+          <div class="draw-count"><span>TASAPELIT</span><strong>{{ peli.tuomari.tasapelit }}</strong></div>
+        </section>
+
+        <section class="play-area" aria-live="polite">
+          {% if peli.ottelu_loppunut %}
+            <div class="match-over">
+              <span class="round-label">OTTELU PÄÄTTYI</span>
+              <h2>{% if peli.ottelun_voittaja == 'Sinä' %}Sinä voitit{% else %}{{ peli.ottelun_voittaja }} voitti{% endif %}<span class="title-period">.</span></h2>
+              <p>{{ peli.tuomari.ekan_pisteet }} <span>—</span> {{ peli.tuomari.tokan_pisteet }} <span class="match-draws">· {{ peli.tuomari.tasapelit }} tasapeliä</span></p>
+              <form action="{{ url_for('uusi_ottelu') }}" method="post">
+                <button class="restart-button" type="submit" name="pelimuoto" value="{{ peli.pelimuoto }}"><span aria-hidden="true">↻</span> Uusi ottelu</button>
+              </form>
+            </div>
+          {% else %}
+            <div class="round-prompt">
+              {% if peli.siirto_odottaa is not none %}
+                <span class="round-label">VUORO VAIHTUU</span>
+                <h2>Pelaaja 2, valitse siirtosi.</h2>
+              {% else %}
+                <span class="round-label">KIERROS {{ peli.kierroksia + 1 }}</span>
+                <h2>Valitse siirtosi.</h2>
+              {% endif %}
+            </div>
+
+            <form action="{{ url_for('siirto') }}" method="post" class="move-grid" aria-label="Valitse siirto">
+              {% for tunniste, nimi in siirto_nimet.items() %}
+                <button class="move-button move-{{ tunniste }}" type="submit" name="siirto" value="{{ tunniste }}">
+                  <span class="move-icon" aria-hidden="true">
+                    {% if tunniste == 'k' %}
+                      <svg viewBox="0 0 48 48" fill="none"><path d="m9 36 4-18 7-6 5 4 5-4 9 7-2 12-6 6H14l-5-1Z"/><path d="m17 18 2 7m7-7v7m7-4-1 6"/></svg>
+                    {% elif tunniste == 'p' %}
+                      <svg viewBox="0 0 48 48" fill="none"><path d="M14 7h15l8 8v26H14z"/><path d="M29 7v9h8M20 24h11M20 31h11"/></svg>
+                    {% else %}
+                      <svg viewBox="0 0 48 48" fill="none"><circle cx="14" cy="34" r="5"/><circle cx="34" cy="34" r="5"/><path d="m17 30 17-17M31 30 14 13"/></svg>
+                    {% endif %}
+                  </span>
+                  <span class="move-name">{{ nimi }}</span>
+                  <span class="move-code">0{{ loop.index }}</span>
+                </button>
+              {% endfor %}
+            </form>
+
+            {% if peli.viimeisin_kierros and peli.siirto_odottaa is none %}
+              <div class="last-round">
+                <span class="round-label">VIIME KIERROS</span>
+                <strong>{{ peli.viimeisin_kierros.tulos }}</strong>
+                <p>{{ siirto_nimet[peli.viimeisin_kierros.ekan_siirto] }} <span>—</span> {{ siirto_nimet[peli.viimeisin_kierros.tokan_siirto] }}</p>
+              </div>
+            {% endif %}
+          {% endif %}
+        </section>
+
+        <footer class="game-footer">
+          <span>ENSIMMÄINEN VIITEEN VOITTOON</span>
+          <form action="{{ url_for('lopeta') }}" method="post">
+            <button type="submit" class="text-button">Lopeta peli <span aria-hidden="true">↗</span></button>
+          </form>
+        </footer>
+      {% else %}
+        <section class="start-screen">
+          <div class="start-heading">
+            <p class="eyebrow"><span class="live-dot"></span> KOLME SIIRTOA <span class="eyebrow-divider">/</span> YKSI VOITTAJA</p>
+            <h1>Valitse pelimuoto<span class="title-period">.</span></h1>
+          </div>
+          <form action="{{ url_for('uusi_ottelu') }}" method="post" class="mode-list" aria-label="Aloita peli">
+            {% for tunniste, nimi in pelimuodot.items() %}
+              <button class="mode-start" type="submit" name="pelimuoto" value="{{ tunniste }}">
+                <span class="mode-index">0{{ loop.index }}</span>
+                <span class="mode-start-name">{{ nimi }}</span>
+                <span class="mode-arrow" aria-hidden="true">↗</span>
+              </button>
+            {% endfor %}
+          </form>
+          <p class="start-note">OTTELU PÄÄTTYY VIITEEN VOITTOON</p>
+        </section>
+      {% endif %}
+    </main>
+
+    <footer class="site-footer">
+      <span>NOPEA PÄÄTÖS. ENSIMMÄINEN VOITTO.</span>
+      <span>SUOMI <span class="footer-dot">●</span> 2026</span>
+    </footer>
+  </div>
+</body>
+</html>

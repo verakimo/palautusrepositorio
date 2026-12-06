@@ -24,9 +24,13 @@ class KiviPaperiSakset:
     def _toisen_siirto(self, ensimmaisen_siirto):
         raise NotImplementedError("Aliluokan tulee toteuttaa toisen pelaajan siirto")
 
-    def _tietokoneen_siirto(self, tekoaly):
+    def anna_tietokoneen_siirto(self, ensimmaisen_siirto):
+        raise NotImplementedError("Pelimuodon tulee toteuttaa tietokoneen siirto")
+
+    def _tietokoneen_siirto(self, tekoaly, tulosta=True):
         siirto = tekoaly.anna_siirto()
-        print(f"Tietokone valitsi: {siirto}")
+        if tulosta:
+            print(f"Tietokone valitsi: {siirto}")
         return siirto
 
     def _onko_ok_siirto(self, siirto):
