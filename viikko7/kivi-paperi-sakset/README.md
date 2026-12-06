@@ -39,4 +39,11 @@ Porttia 5000 ei käytetä macOS-yhteensopivuuden vuoksi. Palvelin kuuntelee olet
 ```sh
 uv run python -m compileall src
 uv run python -m unittest discover -s tests
+uv run robot tests/robot
+```
+
+Robot Framework -suite käynnistää ja sulkee testipalvelimen itse. Se käyttää oletuksena porttia 8001. Jos portti on varattu, valitse toinen portti esimerkiksi näin:
+
+```sh
+uv run robot --variable PORT:8002 tests/robot
 ```
