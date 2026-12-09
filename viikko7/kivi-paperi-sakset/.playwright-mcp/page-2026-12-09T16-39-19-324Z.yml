@@ -1,0 +1,32 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "Kivi, paperi, sakset, alkuun" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [aria-hidden] [ref=e5]:
+        - generic [ref=e6]: K
+        - generic [ref=e7]: P
+        - generic [ref=e8]: S
+      - generic [ref=e9]: KIVI / PAPERI / SAKSET
+    - generic [ref=e10]: PIENI PELI · 01
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - paragraph [ref=e14]: KOLME SIIRTOA / YKSI VOITTAJA
+        - heading "Valitse pelimuoto." [level=1] [ref=e16]
+      - form "Aloita peli" [ref=e17]:
+        - button "01 Kaksinpeli" [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: "01"
+          - generic [ref=e20]: Kaksinpeli
+          - generic [aria-hidden] [ref=e21]: ↗
+        - button "02 Tekoäly" [ref=e22] [cursor=pointer]:
+          - generic [ref=e23]: "02"
+          - generic [ref=e24]: Tekoäly
+          - generic [aria-hidden] [ref=e25]: ↗
+        - button "03 Parannettu tekoäly" [ref=e26] [cursor=pointer]:
+          - generic [ref=e27]: "03"
+          - generic [ref=e28]: Parannettu tekoäly
+          - generic [aria-hidden] [ref=e29]: ↗
+      - paragraph [ref=e30]: OTTELU PÄÄTTYY KOLMEN VOITON JA KAHDEN JOHDON JÄLKEEN
+  - contentinfo [ref=e31]:
+    - generic [ref=e32]: NOPEA PÄÄTÖS. ENSIMMÄINEN VOITTO.
+    - generic [ref=e33]: SUOMI ● 2026

@@ -1,0 +1,56 @@
+- generic [ref=f11e2]:
+  - banner [ref=f11e3]:
+    - link "Kivi, paperi, sakset, alkuun" [ref=f11e4] [cursor=pointer]:
+      - /url: /
+      - generic [aria-hidden] [ref=f11e5]:
+        - generic [ref=f11e6]: K
+        - generic [ref=f11e7]: P
+        - generic [ref=f11e8]: S
+      - generic [ref=f11e9]: KIVI / PAPERI / SAKSET
+    - generic [ref=f11e10]: PIENI PELI · 01
+  - main [ref=f11e11]:
+    - generic [ref=f11e12]:
+      - generic [ref=f11e13]:
+        - paragraph [ref=f11e14]: Tekoäly / KIERROS 4
+        - heading "Kivi, paperi, sakset." [level=1] [ref=f11e16]
+      - form "Pelimuoto" [ref=f11e17]:
+        - button "Kaksinpeli" [ref=f11e18] [cursor=pointer]
+        - button "Tekoäly" [pressed] [ref=f11e19] [cursor=pointer]
+        - button "Parannettu tekoäly" [ref=f11e20] [cursor=pointer]
+    - region "Pelitilanne" [ref=f11e21]:
+      - generic [ref=f11e22]:
+        - generic [ref=f11e23]: 01 PELAAJA
+        - heading "Sinä" [level=2] [ref=f11e24]
+        - paragraph [ref=f11e25]: "2"
+      - generic [ref=f11e27]: VS
+      - generic [ref=f11e28]:
+        - generic [ref=f11e29]: 02 AI
+        - heading "Tietokone" [level=2] [ref=f11e30]
+        - paragraph [ref=f11e31]: "1"
+      - generic [ref=f11e32]:
+        - generic [ref=f11e33]: TASAPELIT
+        - strong [ref=f11e34]: "0"
+    - generic [ref=f11e35]:
+      - generic [ref=f11e36]:
+        - generic [ref=f11e37]: KIERROS 4
+        - heading "Valitse siirtosi." [level=2] [ref=f11e38]
+      - form "Valitse siirto" [ref=f11e39]:
+        - button "Kivi 01" [ref=f11e40] [cursor=pointer]:
+          - generic [ref=f11e45]: Kivi
+          - generic [ref=f11e46]: "01"
+        - button "Paperi 02" [ref=f11e47] [cursor=pointer]:
+          - generic [ref=f11e52]: Paperi
+          - generic [ref=f11e53]: "02"
+        - button "Sakset 03" [ref=f11e54] [cursor=pointer]:
+          - generic [ref=f11e60]: Sakset
+          - generic [ref=f11e61]: "03"
+      - generic [ref=f11e62]:
+        - generic [ref=f11e63]: VIIME KIERROS
+        - strong [ref=f11e64]: Sinä voitat kierroksen
+        - paragraph [ref=f11e65]: Paperi — Kivi
+    - generic [ref=f11e66]:
+      - generic [ref=f11e67]: VÄHINTÄÄN 3 VOITTOA, 2 VOITON JOHTO
+      - button "Lopeta peli" [ref=f11e69] [cursor=pointer]: Lopeta peli ↗
+  - contentinfo [ref=f11e70]:
+    - generic [ref=f11e71]: NOPEA PÄÄTÖS. ENSIMMÄINEN VOITTO.
+    - generic [ref=f11e72]: SUOMI ● 2026

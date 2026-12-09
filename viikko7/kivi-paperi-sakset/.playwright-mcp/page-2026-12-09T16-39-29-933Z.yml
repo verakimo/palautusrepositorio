@@ -1,0 +1,52 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - link "Kivi, paperi, sakset, alkuun" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+      - generic [aria-hidden] [ref=f1e5]:
+        - generic [ref=f1e6]: K
+        - generic [ref=f1e7]: P
+        - generic [ref=f1e8]: S
+      - generic [ref=f1e9]: KIVI / PAPERI / SAKSET
+    - generic [ref=f1e10]: PIENI PELI · 01
+  - main [ref=f1e11]:
+    - generic [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - paragraph [ref=f1e14]: Kaksinpeli / KIERROS 1
+        - heading "Kivi, paperi, sakset." [level=1] [ref=f1e16]
+      - form "Pelimuoto" [ref=f1e17]:
+        - button "Kaksinpeli" [pressed] [ref=f1e18] [cursor=pointer]
+        - button "Tekoäly" [ref=f1e19] [cursor=pointer]
+        - button "Parannettu tekoäly" [ref=f1e20] [cursor=pointer]
+    - region "Pelitilanne" [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]: 01 PELAAJA
+        - heading "Sinä" [level=2] [ref=f1e24]
+        - paragraph [ref=f1e25]: "0"
+      - generic [ref=f1e27]: VS
+      - generic [ref=f1e28]:
+        - generic [ref=f1e29]: 02 PELAAJA
+        - heading "Toinen pelaaja" [level=2] [ref=f1e30]
+        - paragraph [ref=f1e31]: "0"
+      - generic [ref=f1e32]:
+        - generic [ref=f1e33]: TASAPELIT
+        - strong [ref=f1e34]: "0"
+    - generic [ref=f1e35]:
+      - generic [ref=f1e36]:
+        - generic [ref=f1e37]: KIERROS 1
+        - heading "Valitse siirtosi." [level=2] [ref=f1e38]
+      - form "Valitse siirto" [ref=f1e39]:
+        - button "Kivi 01" [ref=f1e40] [cursor=pointer]:
+          - generic [ref=f1e45]: Kivi
+          - generic [ref=f1e46]: "01"
+        - button "Paperi 02" [ref=f1e47] [cursor=pointer]:
+          - generic [ref=f1e52]: Paperi
+          - generic [ref=f1e53]: "02"
+        - button "Sakset 03" [ref=f1e54] [cursor=pointer]:
+          - generic [ref=f1e60]: Sakset
+          - generic [ref=f1e61]: "03"
+    - generic [ref=f1e62]:
+      - generic [ref=f1e63]: VÄHINTÄÄN 3 VOITTOA, 2 VOITON JOHTO
+      - button "Lopeta peli" [ref=f1e65] [cursor=pointer]: Lopeta peli ↗
+  - contentinfo [ref=f1e66]:
+    - generic [ref=f1e67]: NOPEA PÄÄTÖS. ENSIMMÄINEN VOITTO.
+    - generic [ref=f1e68]: SUOMI ● 2026
