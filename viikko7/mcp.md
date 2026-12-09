@@ -1,0 +1,3 @@
+- Playwright MCP:n käyttö sujui hyvin. Agentti testasi kaikki kolme pelimuotoa ja huomasi, että favicon puuttui. Korjauksen jälkeen favicon latautui onnistuneesti.
+- Agentti otti `ui-testaus`-skillsin käyttöön ilman erillistä pyyntöä. Kuvaus kertoi selkeästi, että sitä käytetään käyttöliittymän testaamiseen muutosten jälkeen.
+- Käyttäisin skillsiä käyttöliittymän ja käyttökokemuksen testaamiseen selaimessa. Agentti voisi käydä toiminnallisuudet läpi, joten minun ei tarvitsisi testata niitä kaikkia itse käsin. Prompt-tiedostoa yksittäiseen käynnistettävään tehtävään ja ohjetiedostoa projektin yleisiin sääntöihin.
