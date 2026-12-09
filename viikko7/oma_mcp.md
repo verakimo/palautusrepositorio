@@ -1,0 +1,3 @@
+- Agentti osasi käyttää omaa MCP-palvelintani, kun palvelin oli käynnissä ja työkalut olivat käytettävissä. Loki auttoi tarkistamaan työkalukutsut ja niiden parametrit.
+- Selkeät docstringit auttoivat agenttia ymmärtämään, mihin kukin työkalu sopii ja millaista kyselysyntaksia käytetään.
+- Palvelimeni lukee NHL-tilastoja eikä muuta niitä. Epäluotettavasta lähteestä haettu data voisi kuitenkin olla väärää tai yrittää harhauttaa agenttia. Siksi lähteitä ja työkalujen oikeuksia kannattaa rajata.
